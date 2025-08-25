@@ -1,0 +1,81 @@
+c<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urdu Alphabet Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            text-align: center;
+        }
+        .container {
+            margin-top: 50px;
+        }
+        .letter-box {
+            display: inline-block;
+            width: 100px;
+            height: 100px;
+            margin: 20px;
+            background-color: #d3d3d3;
+            border-radius: 10px;
+            line-height: 100px;
+            font-size: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .letter-box:hover {
+            transform: scale(1.1);
+            background-color: #f0ad4e;
+        }
+        .instructions {
+            font-size: 20px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Urdu Alphabet Game</h1>
+        <p class="instructions">Click on a letter to hear its sound and see an image!</p>
+
+        <div id="letters"></div>
+        <audio id="audio" src="" preload="auto"></audio>
+        <img id="image" src="" style="display:none; margin-top: 20px; width: 200px;">
+    </div>
+
+    <script>
+        // Urdu Alphabets and related sounds and images
+        const letters = {
+            'ا': { sound: 'sounds/alif.mp3', image: 'images/alif.png' },
+            'ب': { sound: 'sounds/be.mp3', image: 'images/be.png' },
+            'پ': { sound: 'sounds/pe.mp3', image: 'images/pe.png' },
+            'ت': { sound: 'sounds/te.mp3', image: 'images/te.png' },
+            'ٹ': { sound: 'sounds/teh.mp3', image: 'images/teh.png' }
+            // Add more letters as needed...
+        };
+
+        // Display the letters on the screen
+        const lettersContainer = document.getElementById('letters');
+        for (let letter in letters) {
+            let letterBox = document.createElement('div');
+            letterBox.className = 'letter-box';
+            letterBox.textContent = letter;
+            letterBox.onclick = () => playSound(letter);
+            lettersContainer.appendChild(letterBox);
+        }
+
+        // Play sound and show image
+        function playSound(letter) {
+            const audio = document.getElementById('audio');
+            audio.src = letters[letter].sound;
+            audio.play();
+
+            const image = document.getElementById('image');
+            image.src = letters[letter].image;
+            image.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
